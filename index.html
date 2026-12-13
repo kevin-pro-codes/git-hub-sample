@@ -20,7 +20,7 @@
       <div class="nav-brand">
         <span class="git-icon">🔀</span>
         <div class="brand-text">
-          <h1>Git & GitHub Teacher</h1>
+          <h1>Git & GitHub Teacher 5555</h1>
           <span class="badge">Guia & Simulador Interativo</span>
         </div>
       </div>
@@ -412,7 +412,8 @@ git commit -m "fix(storage): evita perda de dados ao fechar aba" -m "Agora as ta
               💡 <strong>Regras de Ouro para uma boa mensagem:</strong>
               <ul style="margin-left: 20px; margin-top: 6px;">
                 <li>Use verbos no <strong>imperativo</strong>: <em>"adiciona"</em>, <em>"corrige"</em>,
-                  <em>"remove"</em> (em vez de <em>"adicionado"</em> ou <em>"adicionando"</em>).</li>
+                  <em>"remove"</em> (em vez de <em>"adicionado"</em> ou <em>"adicionando"</em>).
+                </li>
                 <li>Mantenha a primeira letra minúscula após o tipo: <code>feat: adiciona...</code>.</li>
                 <li><strong>Nunca coloque ponto final</strong> no fim da primeira linha do commit.</li>
                 <li>Limite o título a no máximo <strong>50 a 72 caracteres</strong> para não truncar no GitHub.</li>
@@ -528,7 +529,8 @@ git push --delete origin v1.0.0</code></pre>
             </div>
             <p>Um <strong>Pull Request (PR)</strong> é o coração do trabalho em equipe e do código aberto. Ele permite
               que desenvolvedores proponham alterações de uma branch para a <code>main</code>, abrindo espaço para
-              <strong>Code Review</strong> e testes antes do código ser mesclado.</p>
+              <strong>Code Review</strong> e testes antes do código ser mesclado.
+            </p>
 
             <div class="workflow-diagram">
               <div class="step-box highlight">
@@ -725,7 +727,8 @@ git pull</code></pre>
           <div class="simulator-header">
             <div>
               <h2>Laboratório Prático: Como Fazer Merge & Resolver Conflitos</h2>
-              <p>Simule um conflito de merge real, aprenda a anatomia dos marcadores e pratique as decisões de resolução ao vivo!</p>
+              <p>Simule um conflito de merge real, aprenda a anatomia dos marcadores e pratique as decisões de resolução
+                ao vivo!</p>
             </div>
             <button id="mlab-reset-btn" class="btn-outline">↺ Reiniciar Conflito de Teste</button>
           </div>
@@ -738,12 +741,14 @@ git pull</code></pre>
                 <h3>Editor de Conflito em Tempo Real</h3>
                 <span id="mlab-status-badge" class="badge-tag in-conflict">Estado: Em Conflito (MERGING)</span>
               </div>
-              <p class="panel-sub">Clique nos botões abaixo exatamente como faria no VS Code para resolver o conflito:</p>
+              <p class="panel-sub">Clique nos botões abaixo exatamente como faria no VS Code para resolver o conflito:
+              </p>
 
               <!-- Barra de Ferramentas de Decisão (Igual ao VS Code) -->
               <div class="conflict-actions-bar">
                 <button class="conflict-btn" id="mlab-accept-current">Accept Current Change (HEAD / Meu Código)</button>
-                <button class="conflict-btn" id="mlab-accept-incoming">Accept Incoming Change (Collab / Código que Entra)</button>
+                <button class="conflict-btn" id="mlab-accept-incoming">Accept Incoming Change (Collab / Código que
+                  Entra)</button>
                 <button class="conflict-btn" id="mlab-accept-both">Accept Both Changes (Combinar Ambos)</button>
               </div>
 
@@ -781,7 +786,8 @@ git pull</code></pre>
                   </div>
                   <div class="git-step" id="step-commit">
                     <span class="step-indicator">3</span>
-                    <button id="mlab-git-commit-btn" class="btn-step" disabled>git commit -m "merge: resolve conflito"</button>
+                    <button id="mlab-git-commit-btn" class="btn-step" disabled>git commit -m "merge: resolve
+                      conflito"</button>
                     <small>(Conclui a união das branches)</small>
                   </div>
                 </div>
@@ -791,11 +797,13 @@ git pull</code></pre>
             <!-- Painel Direito: O Modelo Mental e Guia de Sobrevivência -->
             <div class="sim-visual-panel">
               <h3>Anatomia do Conflito: O que cada linha significa?</h3>
-              
+
               <div class="conflict-anatomy-card">
                 <div class="anatomy-block head-block">
                   <strong>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Current Change)</strong>
-                  <p>O código da branch onde você está no momento (geralmente a sua <code>main</code> ou <code>test</code>).</p>
+                  <p>O código da branch onde você está no momento (geralmente a sua <code>main</code> ou
+                    <code>test</code>).
+                  </p>
                 </div>
                 <div class="anatomy-block divider-block">
                   <strong>======= (Divisor)</strong>
