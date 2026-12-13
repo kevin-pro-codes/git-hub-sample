@@ -20,7 +20,7 @@
       <div class="nav-brand">
         <span class="git-icon">🔀</span>
         <div class="brand-text">
-          <h1>Git & GitHub Teacher 5555</h1>
+          <h1>Git & GitHub Teacher 2222</h1>
           <span class="badge">Guia & Simulador Interativo</span>
         </div>
       </div>
@@ -148,49 +148,56 @@ git switch main</code></pre>
               <span class="badge-tag">Histórico & Reset</span>
             </div>
             <p><strong>O que é o HEAD?</strong> <code>HEAD</code> não significa "início do projeto", significa:
-              <em>"Onde estou pisando agora"</em> (o commit atual da branch).
+              <<<<<<< HEAD <em>"Onde estou pisando agora"</em> (o commit atual da branch).
             </p>
+            =======
+            <<<<<<< HEAD <em>"Onde estou pisando agora"</em> (o commit atual da branch).
+              </p>
+              =======
+              <em>"Onde estou pisando agora"</em> (o commit atual da branch).</p>
+              >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+              >>>>>>> origin/feature-collab
 
-            <div class="table-responsive">
-              <table class="comparison-table">
-                <thead>
-                  <tr>
-                    <th>Comando</th>
-                    <th>Histórico (HEAD)</th>
-                    <th>Staging (Área de Preparação)</th>
-                    <th>Arquivos Físicos no Disco</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>git reset --soft HEAD~1</code></td>
-                    <td>⏪ Volta 1 commit</td>
-                    <td>✅ Mantém as alterações preparadas</td>
-                    <td>✅ Mantém intacto no seu editor</td>
-                  </tr>
-                  <tr>
-                    <td><code>git reset HEAD~1</code> (mixed)</td>
-                    <td>⏪ Volta 1 commit</td>
-                    <td>🧹 Limpa a Staging Area</td>
-                    <td>✅ Mantém o código no editor (não preparado)</td>
-                  </tr>
-                  <tr>
-                    <td><code>git reset --hard HEAD~1</code></td>
-                    <td>⏪ Volta 1 commit</td>
-                    <td>🧹 Limpa a Staging Area</td>
-                    <td>❌ <strong>Apaga as alterações físicas</strong></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+              <div class="table-responsive">
+                <table class="comparison-table">
+                  <thead>
+                    <tr>
+                      <th>Comando</th>
+                      <th>Histórico (HEAD)</th>
+                      <th>Staging (Área de Preparação)</th>
+                      <th>Arquivos Físicos no Disco</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>git reset --soft HEAD~1</code></td>
+                      <td>⏪ Volta 1 commit</td>
+                      <td>✅ Mantém as alterações preparadas</td>
+                      <td>✅ Mantém intacto no seu editor</td>
+                    </tr>
+                    <tr>
+                      <td><code>git reset HEAD~1</code> (mixed)</td>
+                      <td>⏪ Volta 1 commit</td>
+                      <td>🧹 Limpa a Staging Area</td>
+                      <td>✅ Mantém o código no editor (não preparado)</td>
+                    </tr>
+                    <tr>
+                      <td><code>git reset --hard HEAD~1</code></td>
+                      <td>⏪ Volta 1 commit</td>
+                      <td>🧹 Limpa a Staging Area</td>
+                      <td>❌ <strong>Apaga as alterações físicas</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
-            <div class="callout callout-warning">
-              ⚠️ <strong>Por que o x.txt continuou quando usou <code>reset --soft</code>?</strong><br>
-              Porque o <code>--soft</code> desfez o commit no histórico, mas deixou o <code>x.txt</code> na Staging
-              Area! Quando um novo commit foi feito em seguida, o <code>x.txt</code> entrou nele novamente. Para sumir
-              com arquivos físicos indesejados, você precisa de
-              <code>git reset --hard &lt;hash-sem-o-arquivo&gt;</code>.
-            </div>
+              <div class="callout callout-warning">
+                ⚠️ <strong>Por que o x.txt continuou quando usou <code>reset --soft</code>?</strong><br>
+                Porque o <code>--soft</code> desfez o commit no histórico, mas deixou o <code>x.txt</code> na Staging
+                Area! Quando um novo commit foi feito em seguida, o <code>x.txt</code> entrou nele novamente. Para sumir
+                com arquivos físicos indesejados, você precisa de
+                <code>git reset --hard &lt;hash-sem-o-arquivo&gt;</code>.
+              </div>
           </article>
 
           <!-- Lição 4: Alternativas ao Reset -->
@@ -271,12 +278,19 @@ git rebase -i HEAD~3
               <span class="badge-tag">GitHub & Remotos</span>
             </div>
             <p>Como verificar onde seu código está indo e evitar o erro comum
-              <code>git: 'remove' is not a git command</code> (é <code>remote</code>!).
+              <<<<<<< HEAD <code>git: 'remove' is not a git command</code> (é <code>remote</code>!).
             </p>
+            =======
+            <<<<<<< HEAD <code>git: 'remove' is not a git command</code> (é <code>remote</code>!).
+              </p>
+              =======
+              <code>git: 'remove' is not a git command</code> (é <code>remote</code>!).</p>
+              >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+              >>>>>>> origin/feature-collab
 
-            <div class="code-box">
-              <div class="code-header">Comandos de Conexão com GitHub</div>
-              <pre><code># 1. Checar se já existe um repositório remoto configurado
+              <div class="code-box">
+                <div class="code-header">Comandos de Conexão com GitHub</div>
+                <pre><code># 1. Checar se já existe um repositório remoto configurado
 git remote -v
 
 # 2. Conectar ao repositório do GitHub (cuidado: remote, não remove!)
@@ -290,15 +304,15 @@ git push -u origin main
 
 # 5. Baixar atualizações do GitHub
 git pull origin main</code></pre>
-              <button class="copy-btn"
-                data-copy="git remote -v&#10;git remote add origin https://github.com/Kevin-Pro-Codes/git-hub-sample.git&#10;git branch -M main&#10;git push -u origin main">Copiar</button>
-            </div>
+                <button class="copy-btn"
+                  data-copy="git remote -v&#10;git remote add origin https://github.com/Kevin-Pro-Codes/git-hub-sample.git&#10;git branch -M main&#10;git push -u origin main">Copiar</button>
+              </div>
 
-            <div class="callout callout-success">
-              ✅ <strong>Seu Repositório Vinculado:</strong><br>
-              <code>https://github.com/Kevin-Pro-Codes/git-hub-sample.git</code> já está conectado como
-              <code>origin</code> neste projeto!
-            </div>
+              <div class="callout callout-success">
+                ✅ <strong>Seu Repositório Vinculado:</strong><br>
+                <code>https://github.com/Kevin-Pro-Codes/git-hub-sample.git</code> já está conectado como
+                <code>origin</code> neste projeto!
+              </div>
           </article>
 
           <!-- Lição 7: Labels e Conventional Commits -->
@@ -308,93 +322,105 @@ git pull origin main</code></pre>
               <h3>Tutorial de Labels & Conventional Commits (Padrão Profissional)</h3>
               <span class="badge-tag">Boas Práticas</span>
             </div>
-            <p>O <strong>Conventional Commits</strong> é o padrão global da indústria para nomear commits de forma
+            <<<<<<< HEAD <p>O <strong>Conventional Commits</strong> é o padrão global da indústria para nomear commits
+              de forma
               padronizada, legível por humanos e por robôs (geração automática de changelogs e versões semânticas).</p>
+              =======
+              <<<<<<< HEAD <p>O <strong>Conventional Commits</strong> é o padrão global da indústria para nomear commits
+                de forma
+                padronizada, legível por humanos e por robôs (geração automática de changelogs e versões semânticas).
+                </p>
+                =======
+                <p>O <strong>Conventional Commits</strong> é o padrão global da indústria para nomear commits de forma
+                  padronizada, legível por humanos e por robôs (geração automática de changelogs e versões semânticas).
+                </p>
+                >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+                >>>>>>> origin/feature-collab
 
-            <div class="workflow-diagram">
-              <div class="step-box highlight">
-                <strong>tipo</strong>
-                <span>feat, fix, docs...</span>
-              </div>
-              <span class="arrow">+</span>
-              <div class="step-box">
-                <strong>(escopo opcional)</strong>
-                <span>(auth), (ui), (api)...</span>
-              </div>
-              <span class="arrow">+ :</span>
-              <div class="step-box success">
-                <strong>descrição curta</strong>
-                <span>imperativo, sem ponto final</span>
-              </div>
-            </div>
+                <div class="workflow-diagram">
+                  <div class="step-box highlight">
+                    <strong>tipo</strong>
+                    <span>feat, fix, docs...</span>
+                  </div>
+                  <span class="arrow">+</span>
+                  <div class="step-box">
+                    <strong>(escopo opcional)</strong>
+                    <span>(auth), (ui), (api)...</span>
+                  </div>
+                  <span class="arrow">+ :</span>
+                  <div class="step-box success">
+                    <strong>descrição curta</strong>
+                    <span>imperativo, sem ponto final</span>
+                  </div>
+                </div>
 
-            <div class="table-responsive">
-              <table class="comparison-table">
-                <thead>
-                  <tr>
-                    <th>Label / Tipo</th>
-                    <th>Quando Usar?</th>
-                    <th>Exemplo Prático</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>feat:</code></td>
-                    <td>Nova funcionalidade para o usuário final</td>
-                    <td><code>feat: adiciona filtro por tarefas concluidas</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>fix:</code></td>
-                    <td>Correção de bug ou comportamento incorreto</td>
-                    <td><code>fix: corrige erro ao excluir tarefa com enter</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>docs:</code></td>
-                    <td>Apenas documentação (README, manuais, comentários)</td>
-                    <td><code>docs: atualiza instrucoes de instalacao no README</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>style:</code></td>
-                    <td>Apenas formatação, espaçamento, ponto e vírgula (sem mexer em lógica)</td>
-                    <td><code>style: formata indentacao no style.css</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>refactor:</code></td>
-                    <td>Refatoração de código (não cria feature nem conserta bug)</td>
-                    <td><code>refactor: simplifica funcao de renderizacao da lista</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>perf:</code></td>
-                    <td>Mudança que melhora o desempenho ou velocidade</td>
-                    <td><code>perf: otimiza loop de busca de tarefas</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>test:</code></td>
-                    <td>Adição ou ajuste de testes automatizados</td>
-                    <td><code>test: cria testes unitarios para criacao de tarefas</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>chore:</code></td>
-                    <td>Tarefas de manutenção geral, configs, dependências</td>
-                    <td><code>chore: adiciona arquivo .gitignore</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>build:</code></td>
-                    <td>Alterações em scripts de build ou dependências externas</td>
-                    <td><code>build: atualiza versao de pacotes no package.json</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>ci:</code></td>
-                    <td>Alterações em pipelines de CI/CD ou GitHub Actions</td>
-                    <td><code>ci: adiciona pipeline de deploy automatico</code></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+                <div class="table-responsive">
+                  <table class="comparison-table">
+                    <thead>
+                      <tr>
+                        <th>Label / Tipo</th>
+                        <th>Quando Usar?</th>
+                        <th>Exemplo Prático</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>feat:</code></td>
+                        <td>Nova funcionalidade para o usuário final</td>
+                        <td><code>feat: adiciona filtro por tarefas concluidas</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>fix:</code></td>
+                        <td>Correção de bug ou comportamento incorreto</td>
+                        <td><code>fix: corrige erro ao excluir tarefa com enter</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>docs:</code></td>
+                        <td>Apenas documentação (README, manuais, comentários)</td>
+                        <td><code>docs: atualiza instrucoes de instalacao no README</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>style:</code></td>
+                        <td>Apenas formatação, espaçamento, ponto e vírgula (sem mexer em lógica)</td>
+                        <td><code>style: formata indentacao no style.css</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>refactor:</code></td>
+                        <td>Refatoração de código (não cria feature nem conserta bug)</td>
+                        <td><code>refactor: simplifica funcao de renderizacao da lista</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>perf:</code></td>
+                        <td>Mudança que melhora o desempenho ou velocidade</td>
+                        <td><code>perf: otimiza loop de busca de tarefas</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>test:</code></td>
+                        <td>Adição ou ajuste de testes automatizados</td>
+                        <td><code>test: cria testes unitarios para criacao de tarefas</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>chore:</code></td>
+                        <td>Tarefas de manutenção geral, configs, dependências</td>
+                        <td><code>chore: adiciona arquivo .gitignore</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>build:</code></td>
+                        <td>Alterações em scripts de build ou dependências externas</td>
+                        <td><code>build: atualiza versao de pacotes no package.json</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>ci:</code></td>
+                        <td>Alterações em pipelines de CI/CD ou GitHub Actions</td>
+                        <td><code>ci: adiciona pipeline de deploy automatico</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
 
-            <div class="code-box">
-              <div class="code-header">Exemplos com Escopo & Breaking Change</div>
-              <pre><code># 1. Com escopo (indica a parte específica do sistema afetada):
+                <div class="code-box">
+                  <div class="code-header">Exemplos com Escopo & Breaking Change</div>
+                  <pre><code># 1. Com escopo (indica a parte específica do sistema afetada):
 git commit -m "feat(ui): adiciona botao de alternar modo escuro"
 git commit -m "fix(login): resolve falha na validacao de senha"
 
@@ -403,50 +429,90 @@ git commit -m "feat(api)!: remove endpoint /v1/tasks legado"
 
 # 3. Commit com corpo explicativo longo:
 git commit -m "fix(storage): evita perda de dados ao fechar aba" -m "Agora as tarefas sao salvas no localStorage antes do evento beforeunload."</code></pre>
-              <button class="copy-btn"
-                data-copy="git commit -m &quot;feat(ui): adiciona botao de alternar modo escuro&quot;">Copiar
-                Exemplo</button>
-            </div>
+                  <<<<<<< HEAD <button class="copy-btn"
+                    data-copy="git commit -m &quot;feat(ui): adiciona botao de alternar modo escuro&quot;">Copiar
+                    Exemplo</button>
+                </div>
 
-            <div class="callout callout-info">
-              💡 <strong>Regras de Ouro para uma boa mensagem:</strong>
-              <ul style="margin-left: 20px; margin-top: 6px;">
-                <li>Use verbos no <strong>imperativo</strong>: <em>"adiciona"</em>, <em>"corrige"</em>,
-                  <em>"remove"</em> (em vez de <em>"adicionado"</em> ou <em>"adicionando"</em>).
-                </li>
-                <li>Mantenha a primeira letra minúscula após o tipo: <code>feat: adiciona...</code>.</li>
-                <li><strong>Nunca coloque ponto final</strong> no fim da primeira linha do commit.</li>
-                <li>Limite o título a no máximo <strong>50 a 72 caracteres</strong> para não truncar no GitHub.</li>
-              </ul>
-            </div>
-          </article>
+                <div class="callout callout-info">
+                  💡 <strong>Regras de Ouro para uma boa mensagem:</strong>
+                  <ul style="margin-left: 20px; margin-top: 6px;">
+                    <li>Use verbos no <strong>imperativo</strong>: <em>"adiciona"</em>, <em>"corrige"</em>,
+                      <em>"remove"</em> (em vez de <em>"adicionado"</em> ou <em>"adicionando"</em>).
+                    </li>
+                    <li>Mantenha a primeira letra minúscula após o tipo: <code>feat: adiciona...</code>.</li>
+                    <li><strong>Nunca coloque ponto final</strong> no fim da primeira linha do commit.</li>
+                    <li>Limite o título a no máximo <strong>50 a 72 caracteres</strong> para não truncar no GitHub.</li>
+                  </ul>
+                </div>
+                =======
+                <<<<<<< HEAD <button class="copy-btn"
+                  data-copy="git commit -m &quot;feat(ui): adiciona botao de alternar modo escuro&quot;">Copiar
+                  Exemplo</button>
+                  =======
+                  <button class="copy-btn"
+                    data-copy="git commit -m &quot;feat(ui): adiciona botao de alternar modo escuro&quot;">Copiar
+                    Exemplo</button>
+                  >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+        </div>
 
-          <!-- Lição 8: Tags e Releases -->
-          <article class="lesson-card" data-category="tags">
-            <div class="card-header">
-              <span class="step-num">08</span>
-              <h3>Tags no Git: Criando Releases, Versões e Versionamento Semântico</h3>
-              <span class="badge-tag">Releases & Versões</span>
-            </div>
-            <p>Uma <strong>Tag</strong> é um "carimbo fixo" (bookmark) em um commit específico. Enquanto as branches se
+        <div class="callout callout-info">
+          💡 <strong>Regras de Ouro para uma boa mensagem:</strong>
+          <ul style="margin-left: 20px; margin-top: 6px;">
+            <<<<<<< HEAD <li>Use verbos no <strong>imperativo</strong>: <em>"adiciona"</em>, <em>"corrige"</em>,
+              <em>"remove"</em> (em vez de <em>"adicionado"</em> ou <em>"adicionando"</em>).
+              </li>
+              =======
+              <li>Use verbos no <strong>imperativo</strong>: <em>"adiciona"</em>, <em>"corrige"</em>,
+                <em>"remove"</em> (em vez de <em>"adicionado"</em> ou <em>"adicionando"</em>).
+              </li>
+              >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+              <li>Mantenha a primeira letra minúscula após o tipo: <code>feat: adiciona...</code>.</li>
+              <li><strong>Nunca coloque ponto final</strong> no fim da primeira linha do commit.</li>
+              <li>Limite o título a no máximo <strong>50 a 72 caracteres</strong> para não truncar no GitHub.</li>
+          </ul>
+        </div>
+        >>>>>>> origin/feature-collab
+        </article>
+
+        <!-- Lição 8: Tags e Releases -->
+        <article class="lesson-card" data-category="tags">
+          <div class="card-header">
+            <span class="step-num">08</span>
+            <h3>Tags no Git: Criando Releases, Versões e Versionamento Semântico</h3>
+            <span class="badge-tag">Releases & Versões</span>
+          </div>
+          <<<<<<< HEAD <p>Uma <strong>Tag</strong> é um "carimbo fixo" (bookmark) em um commit específico. Enquanto as
+            branches se
+            movem a cada novo commit, <strong>uma tag nunca sai do lugar</strong>. É o padrão oficial para marcar
+            versões e releases (ex: <code>v1.0.0</code>).</p>
+            =======
+            <<<<<<< HEAD <p>Uma <strong>Tag</strong> é um "carimbo fixo" (bookmark) em um commit específico. Enquanto as
+              branches se
               movem a cada novo commit, <strong>uma tag nunca sai do lugar</strong>. É o padrão oficial para marcar
               versões e releases (ex: <code>v1.0.0</code>).</p>
+              =======
+              <p>Uma <strong>Tag</strong> é um "carimbo fixo" (bookmark) em um commit específico. Enquanto as branches
+                se movem a cada novo commit, <strong>uma tag nunca sai do lugar</strong>. É o padrão oficial para marcar
+                versões e releases (ex: <code>v1.0.0</code>).</p>
+              >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+              >>>>>>> origin/feature-collab
 
-            <div class="workflow-diagram">
-              <div class="step-box">
-                <strong>Tag Leve (Lightweight)</strong>
-                <span>Apenas um apelido para o commit: <code>git tag v1.0.0</code></span>
+              <div class="workflow-diagram">
+                <div class="step-box">
+                  <strong>Tag Leve (Lightweight)</strong>
+                  <span>Apenas um apelido para o commit: <code>git tag v1.0.0</code></span>
+                </div>
+                <span class="arrow">vs</span>
+                <div class="step-box highlight">
+                  <strong>Tag Anotada (Annotated - Recomendada)</strong>
+                  <span>Guarda autor, data, e-mail e mensagem: <code>git tag -a v1.0.0 -m "..."</code></span>
+                </div>
               </div>
-              <span class="arrow">vs</span>
-              <div class="step-box highlight">
-                <strong>Tag Anotada (Annotated - Recomendada)</strong>
-                <span>Guarda autor, data, e-mail e mensagem: <code>git tag -a v1.0.0 -m "..."</code></span>
-              </div>
-            </div>
 
-            <div class="code-box">
-              <div class="code-header">1. Criando e Listando Tags Locais</div>
-              <pre><code># Criar tag anotada no commit atual (Recomendado):
+              <div class="code-box">
+                <div class="code-header">1. Criando e Listando Tags Locais</div>
+                <pre><code># Criar tag anotada no commit atual (Recomendado):
 git tag -a v1.0.0 -m "Release da versao 1.0.0 pronta para producao"
 
 # Criar tag em um commit antigo do passado (basta passar o hash):
@@ -457,13 +523,22 @@ git tag
 
 # Ver detalhes completos de uma tag (quem criou, data e mensagem):
 git show v1.0.0</code></pre>
-              <button class="copy-btn"
+                <<<<<<< HEAD <button class="copy-btn"
+                  data-copy="git tag -a v1.0.0 -m &quot;Release da versao 1.0.0&quot;&#10;git tag">Copiar</button>
+              </div>
+              =======
+              <<<<<<< HEAD <button class="copy-btn"
                 data-copy="git tag -a v1.0.0 -m &quot;Release da versao 1.0.0&quot;&#10;git tag">Copiar</button>
-            </div>
+                =======
+                <button class="copy-btn"
+                  data-copy="git tag -a v1.0.0 -m &quot;Release da versao 1.0.0&quot;&#10;git tag">Copiar</button>
+                >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+  </div>
+  >>>>>>> origin/feature-collab
 
-            <div class="code-box">
-              <div class="code-header">2. Enviando Tags para o GitHub (Push)</div>
-              <pre><code># ⚠️ ATENÇÃO: 'git push' normal NÃO envia tags!
+  <div class="code-box">
+    <div class="code-header">2. Enviando Tags para o GitHub (Push)</div>
+    <pre><code># ⚠️ ATENÇÃO: 'git push' normal NÃO envia tags!
 # Para enviar UMA tag específica para o GitHub:
 git push origin v1.0.0
 
@@ -471,87 +546,114 @@ git push origin v1.0.0
 git push origin --tags
 
 # O GitHub automaticamente cria uma página de 'Release' para você!</code></pre>
-              <button class="copy-btn" data-copy="git push origin v1.0.0&#10;git push origin --tags">Copiar</button>
-            </div>
+    <button class="copy-btn" data-copy="git push origin v1.0.0&#10;git push origin --tags">Copiar</button>
+  </div>
 
-            <div class="code-box">
-              <div class="code-header">3. Deletando Tags (Local e Remoto)</div>
-              <pre><code># Deletar uma tag localmente:
+  <div class="code-box">
+    <div class="code-header">3. Deletando Tags (Local e Remoto)</div>
+    <pre><code># Deletar uma tag localmente:
 git tag -d v1.0.0
 
 # Deletar a tag lá no GitHub (remoto):
 git push --delete origin v1.0.0</code></pre>
-              <button class="copy-btn" data-copy="git tag -d v1.0.0&#10;git push --delete origin v1.0.0">Copiar</button>
-            </div>
+    <button class="copy-btn" data-copy="git tag -d v1.0.0&#10;git push --delete origin v1.0.0">Copiar</button>
+  </div>
 
-            <div class="table-responsive">
-              <table class="comparison-table">
-                <thead>
-                  <tr>
-                    <th>Versionamento Semântico (SemVer)</th>
-                    <th>Formato: <code>vMAJOR.MINOR.PATCH</code></th>
-                    <th>Quando Incrementar?</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>MAJOR</strong> (v<strong>2</strong>.0.0)</td>
-                    <td>Quebra de compatibilidade</td>
-                    <td>Mudanças drásticas que quebram o código ou API existente.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>MINOR</strong> (v1.<strong>1</strong>.0)</td>
-                    <td>Nova funcionalidade</td>
-                    <td>Adiciona nova feature de forma compatível com a versão anterior.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>PATCH</strong> (v1.0.<strong>1</strong>)</td>
-                    <td>Correção de bug</td>
-                    <td>Pequenas correções e consertos de bugs sem novas funcionalidades.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+  <div class="table-responsive">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Versionamento Semântico (SemVer)</th>
+          <th>Formato: <code>vMAJOR.MINOR.PATCH</code></th>
+          <th>Quando Incrementar?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MAJOR</strong> (v<strong>2</strong>.0.0)</td>
+          <td>Quebra de compatibilidade</td>
+          <td>Mudanças drásticas que quebram o código ou API existente.</td>
+        </tr>
+        <tr>
+          <td><strong>MINOR</strong> (v1.<strong>1</strong>.0)</td>
+          <td>Nova funcionalidade</td>
+          <td>Adiciona nova feature de forma compatível com a versão anterior.</td>
+        </tr>
+        <tr>
+          <td><strong>PATCH</strong> (v1.0.<strong>1</strong>)</td>
+          <td>Correção de bug</td>
+          <td>Pequenas correções e consertos de bugs sem novas funcionalidades.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-            <div class="callout callout-warning">
-              💡 <strong>Dica Prática:</strong> Se você rodar <code>git checkout v1.0.0</code>, o Git coloca você
-              exatamente no código daquela versão (em modo <em>Detached HEAD</em>), permitindo testar ou compilar o
-              sistema exatamente como ele foi lançado no passado!
-            </div>
-          </article>
+  <<<<<<< HEAD <div class="callout callout-warning">
+    💡 <strong>Dica Prática:</strong> Se você rodar <code>git checkout v1.0.0</code>, o Git coloca você
+    exatamente no código daquela versão (em modo <em>Detached HEAD</em>), permitindo testar ou compilar o
+    sistema exatamente como ele foi lançado no passado!
+    </div>
+    =======
+    <div class="callout callout-warning">
+      <<<<<<< HEAD 💡 <strong>Dica Prática:</strong> Se você rodar <code>git checkout v1.0.0</code>, o Git
+        coloca você
+        exatamente no código daquela versão (em modo <em>Detached HEAD</em>), permitindo testar ou compilar o
+        sistema exatamente como ele foi lançado no passado!
+        =======
+        💡 <strong>Dica Prática:</strong> Se você rodar <code>git checkout v1.0.0</code>, o Git coloca você
+        exatamente no código daquela versão (em modo <em>Detached HEAD</em>), permitindo testar ou compilar o
+        sistema exatamente como ele foi lançado no passado!
+        >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+    </div>
+    >>>>>>> origin/feature-collab
+    </article>
 
-          <!-- Lição 9: Pull Requests e Git Fetch -->
-          <article class="lesson-card" data-category="collab">
-            <div class="card-header">
-              <span class="step-num">09</span>
-              <h3>Pull Requests (PR), Git Fetch & Colaboração em Equipe</h3>
-              <span class="badge-tag">Fluxo Profissional</span>
-            </div>
-            <p>Um <strong>Pull Request (PR)</strong> é o coração do trabalho em equipe e do código aberto. Ele permite
-              que desenvolvedores proponham alterações de uma branch para a <code>main</code>, abrindo espaço para
-              <strong>Code Review</strong> e testes antes do código ser mesclado.
-            </p>
+    <!-- Lição 9: Pull Requests e Git Fetch -->
+    <article class="lesson-card" data-category="collab">
+      <div class="card-header">
+        <span class="step-num">09</span>
+        <h3>Pull Requests (PR), Git Fetch & Colaboração em Equipe</h3>
+        <span class="badge-tag">Fluxo Profissional</span>
+      </div>
+      <<<<<<< HEAD <p>Um <strong>Pull Request (PR)</strong> é o coração do trabalho em equipe e do código aberto. Ele
+        permite
+        que desenvolvedores proponham alterações de uma branch para a <code>main</code>, abrindo espaço para
+        <strong>Code Review</strong> e testes antes do código ser mesclado.
+        </p>
+        =======
+        <<<<<<< HEAD <p>Um <strong>Pull Request (PR)</strong> é o coração do trabalho em equipe e do código aberto.
+          Ele permite
+          que desenvolvedores proponham alterações de uma branch para a <code>main</code>, abrindo espaço para
+          <strong>Code Review</strong> e testes antes do código ser mesclado.
+          </p>
+          =======
+          <p>Um <strong>Pull Request (PR)</strong> é o coração do trabalho em equipe e do código aberto. Ele permite
+            que desenvolvedores proponham alterações de uma branch para a <code>main</code>, abrindo espaço para
+            <strong>Code Review</strong> e testes antes do código ser mesclado.
+          </p>
+          >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+          >>>>>>> origin/feature-collab
 
-            <div class="workflow-diagram">
-              <div class="step-box highlight">
-                <strong>git fetch</strong>
-                <span>Baixa dados da nuvem SEM alterar arquivos</span>
-              </div>
-              <span class="arrow">+</span>
-              <div class="step-box">
-                <strong>git merge</strong>
-                <span>Junta as alterações na sua branch</span>
-              </div>
-              <span class="arrow">=</span>
-              <div class="step-box success">
-                <strong>git pull</strong>
-                <span>Fetch + Merge automático em 1 comando</span>
-              </div>
+          <div class="workflow-diagram">
+            <div class="step-box highlight">
+              <strong>git fetch</strong>
+              <span>Baixa dados da nuvem SEM alterar arquivos</span>
             </div>
+            <span class="arrow">+</span>
+            <div class="step-box">
+              <strong>git merge</strong>
+              <span>Junta as alterações na sua branch</span>
+            </div>
+            <span class="arrow">=</span>
+            <div class="step-box success">
+              <strong>git pull</strong>
+              <span>Fetch + Merge automático em 1 comando</span>
+            </div>
+          </div>
 
-            <div class="code-box">
-              <div class="code-header">1. O Segredo do Git Fetch (Espiar antes de misturar)</div>
-              <pre><code># 1. Baixa todas as branches e commits do GitHub sem mexer nos seus arquivos:
+          <div class="code-box">
+            <div class="code-header">1. O Segredo do Git Fetch (Espiar antes de misturar)</div>
+            <pre><code># 1. Baixa todas as branches e commits do GitHub sem mexer nos seus arquivos:
 git fetch
 
 # 2. Veja os commits que a nuvem tem que você ainda não tem:
@@ -562,9 +664,20 @@ git diff HEAD..origin/main
 
 # 4. Se estiver tudo seguro, aplique as novidades na sua branch:
 git merge origin/main</code></pre>
-              <button class="copy-btn"
-                data-copy="git fetch&#10;git log HEAD..origin/main --oneline&#10;git diff HEAD..origin/main&#10;git merge origin/main">Copiar</button>
+            <<<<<<< HEAD <button class="copy-btn"
+              data-copy="git fetch&#10;git log HEAD..origin/main --oneline&#10;git diff HEAD..origin/main&#10;git merge origin/main">
+              Copiar</button>
+          </div>
+          =======
+          <<<<<<< HEAD <button class="copy-btn"
+            data-copy="git fetch&#10;git log HEAD..origin/main --oneline&#10;git diff HEAD..origin/main&#10;git merge origin/main">
+            Copiar</button>
+            =======
+            <button class="copy-btn"
+              data-copy="git fetch&#10;git log HEAD..origin/main --oneline&#10;git diff HEAD..origin/main&#10;git merge origin/main">Copiar</button>
+            >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
             </div>
+            >>>>>>> origin/feature-collab
 
             <div class="code-box">
               <div class="code-header">2. Ciclo Completo de um Pull Request no GitHub</div>
@@ -584,14 +697,27 @@ git push -u origin feature/nova-tarefa
 # 6. No seu computador, volte para a main e atualize tudo:
 git switch main
 git pull</code></pre>
+              <<<<<<< HEAD <button class="copy-btn"
+                data-copy="git switch -c feature/nova-tarefa&#10;git add .&#10;git commit -m &quot;feat: nova funcionalidade&quot;&#10;git push -u origin feature/nova-tarefa">
+                Copiar
+                Fluxo PR</button>
+            </div>
+            =======
+            <<<<<<< HEAD <button class="copy-btn"
+              data-copy="git switch -c feature/nova-tarefa&#10;git add .&#10;git commit -m &quot;feat: nova funcionalidade&quot;&#10;git push -u origin feature/nova-tarefa">
+              Copiar
+              Fluxo PR</button>
+              =======
               <button class="copy-btn"
                 data-copy="git switch -c feature/nova-tarefa&#10;git add .&#10;git commit -m &quot;feat: nova funcionalidade&quot;&#10;git push -u origin feature/nova-tarefa">Copiar
                 Fluxo PR</button>
-            </div>
+              >>>>>>> b5b2b635aec2c6043f5f1fae6ccc8731faef2b50
+              </div>
+              >>>>>>> origin/feature-collab
 
-            <div class="code-box">
-              <div class="code-header">3. Simulando 2 Desenvolvedores no mesmo computador (Truque do Collab)</div>
-              <pre><code># Clone o mesmo repositório em uma pasta paralela:
+              <div class="code-box">
+                <div class="code-header">3. Simulando 2 Desenvolvedores no mesmo computador (Truque do Collab)</div>
+                <pre><code># Clone o mesmo repositório em uma pasta paralela:
 git clone https://github.com/Kevin-Pro-Codes/git-hub-sample.git DevColega
 
 # Agora trabalhe na pasta DevColega como se fosse seu colega:
@@ -601,164 +727,182 @@ cd DevColega
 # Depois volte para a sua pasta principal e puxe as alterações:
 cd ../GitSample
 git pull</code></pre>
+                <<<<<<< HEAD <button class="copy-btn"
+                  data-copy="git clone https://github.com/Kevin-Pro-Codes/git-hub-sample.git DevColega">Copiar</button>
+              </div>
+
+              <div class="callout callout-info">
+                💡 <strong>Por que usar Pull Requests em vez de commitar direto na main?</strong>
+                <ul style="margin-left: 20px; margin-top: 6px;">
+                  <li><strong>Protege a produção:</strong> Evita que código com bugs ou quebrado entre na branch
+                    principal.</li>
+                  <li><strong>Revisão de Código (Code Review):</strong> Outros desenvolvedores podem sugerir melhorias
+                    antes do merge.</li>
+                  <li><strong>CI/CD Automatizado:</strong> O GitHub Actions pode rodar testes automatizados e verificar
+                    se
+                    o build passou antes de permitir o merge.</li>
+                </ul>
+              </div>
+              =======
               <button class="copy-btn"
                 data-copy="git clone https://github.com/Kevin-Pro-Codes/git-hub-sample.git DevColega">Copiar</button>
-            </div>
+              </div>
 
-            <div class="callout callout-info">
-              💡 <strong>Por que usar Pull Requests em vez de commitar direto na main?</strong>
-              <ul style="margin-left: 20px; margin-top: 6px;">
-                <li><strong>Protege a produção:</strong> Evita que código com bugs ou quebrado entre na branch
-                  principal.</li>
-                <li><strong>Revisão de Código (Code Review):</strong> Outros desenvolvedores podem sugerir melhorias
-                  antes do merge.</li>
-                <li><strong>CI/CD Automatizado:</strong> O GitHub Actions pode rodar testes automatizados e verificar se
-                  o build passou antes de permitir o merge.</li>
-              </ul>
-            </div>
-          </article>
+              <div class="callout callout-info">
+                💡 <strong>Por que usar Pull Requests em vez de commitar direto na main?</strong>
+                <ul style="margin-left: 20px; margin-top: 6px;">
+                  <li><strong>Protege a produção:</strong> Evita que código com bugs ou quebrado entre na branch
+                    principal.</li>
+                  <li><strong>Revisão de Código (Code Review):</strong> Outros desenvolvedores podem sugerir melhorias
+                    antes do merge.</li>
+                  <li><strong>CI/CD Automatizado:</strong> O GitHub Actions pode rodar testes automatizados e verificar
+                    se o build passou antes de permitir o merge.</li>
+                </ul>
+              </div>
+              >>>>>>> origin/feature-collab
+    </article>
 
-        </div>
-      </section>
+    </div>
+    </section>
 
-      <!-- ======================================================================
+    <!-- ======================================================================
            ABA 2: SIMULADOR VISUAL DE GIT (Árvore de Commits & 3 Caixas Interativas)
            ====================================================================== -->
-      <section id="tab-simulator" class="tab-pane">
-        <div class="simulator-container">
-          <div class="simulator-header">
-            <div>
-              <h2>⚡ Simulador Visual de Git</h2>
-              <p>Execute comandos virtuais e veja em tempo real as 3 áreas do Git e a árvore de commits se atualizando!
-              </p>
+    <section id="tab-simulator" class="tab-pane">
+      <div class="simulator-container">
+        <div class="simulator-header">
+          <div>
+            <h2>⚡ Simulador Visual de Git</h2>
+            <p>Execute comandos virtuais e veja em tempo real as 3 áreas do Git e a árvore de commits se atualizando!
+            </p>
+          </div>
+          <button id="sim-reset-btn" class="btn-outline">↺ Reiniciar Simulador</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Coluna Esquerda: Terminal & Botões Rápidos -->
+          <div class="sim-controls-panel">
+            <h3>Painel de Ações Rápidas</h3>
+            <p class="panel-sub">Clique para simular os cenários estudados:</p>
+
+            <div class="sim-buttons-group">
+              <button class="sim-action-btn" data-action="modify-file">✏️ 1. Editar arquivo (Working Tree)</button>
+              <button class="sim-action-btn" data-action="git-add">➕ 2. git add . (Para Staging)</button>
+              <button class="sim-action-btn" data-action="git-commit">💾 3. git commit -m "Nova feature"</button>
+              <button class="sim-action-btn" data-action="switch-branch">🌿 4. git switch -c feature-dark</button>
+              <button class="sim-action-btn" data-action="switch-main">🏠 5. git switch main</button>
+              <button class="sim-action-btn" data-action="reset-soft">⏪ 6. git reset --soft HEAD~1</button>
+              <button class="sim-action-btn" data-action="reset-hard">💥 7. git reset --hard HEAD~1</button>
+              <button class="sim-action-btn" data-action="cherry-pick">🍒 8. git cherry-pick &lt;hash&gt;</button>
             </div>
-            <button id="sim-reset-btn" class="btn-outline">↺ Reiniciar Simulador</button>
+
+            <div class="sim-terminal">
+              <div class="terminal-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="term-title">Terminal Virtual Git</span>
+              </div>
+              <div id="sim-terminal-output" class="terminal-output">
+                <div class="term-line info">Git Sandbox pronto. Digite ou clique nas ações acima para simular.</div>
+                <div class="term-line success">On branch main. Working tree clean.</div>
+              </div>
+              <div class="terminal-input-row">
+                <span class="prompt">$</span>
+                <input type="text" id="sim-cmd-input"
+                  placeholder="Digite um comando (ex: git status, git add ., git commit -m '...') e aperte Enter" />
+              </div>
+            </div>
           </div>
 
-          <div class="sim-grid">
-            <!-- Coluna Esquerda: Terminal & Botões Rápidos -->
-            <div class="sim-controls-panel">
-              <h3>Painel de Ações Rápidas</h3>
-              <p class="panel-sub">Clique para simular os cenários estudados:</p>
+          <!-- Coluna Direita: As 3 Caixas e a Árvore de Branches -->
+          <div class="sim-visual-panel">
 
-              <div class="sim-buttons-group">
-                <button class="sim-action-btn" data-action="modify-file">✏️ 1. Editar arquivo (Working Tree)</button>
-                <button class="sim-action-btn" data-action="git-add">➕ 2. git add . (Para Staging)</button>
-                <button class="sim-action-btn" data-action="git-commit">💾 3. git commit -m "Nova feature"</button>
-                <button class="sim-action-btn" data-action="switch-branch">🌿 4. git switch -c feature-dark</button>
-                <button class="sim-action-btn" data-action="switch-main">🏠 5. git switch main</button>
-                <button class="sim-action-btn" data-action="reset-soft">⏪ 6. git reset --soft HEAD~1</button>
-                <button class="sim-action-btn" data-action="reset-hard">💥 7. git reset --hard HEAD~1</button>
-                <button class="sim-action-btn" data-action="cherry-pick">🍒 8. git cherry-pick &lt;hash&gt;</button>
+            <!-- As 3 Caixas -->
+            <h3>As 3 Caixas em Tempo Real</h3>
+            <div class="three-boxes-grid">
+              <div class="box-card" id="box-working">
+                <div class="box-header">
+                  <h4>1. Working Directory</h4>
+                  <span id="badge-working" class="count-badge">0 arquivos</span>
+                </div>
+                <ul id="working-files-list" class="files-list">
+                  <li class="empty-msg">Nenhum arquivo modificado</li>
+                </ul>
               </div>
 
-              <div class="sim-terminal">
-                <div class="terminal-bar">
-                  <span class="dot red"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot green"></span>
-                  <span class="term-title">Terminal Virtual Git</span>
+              <div class="box-card" id="box-staging">
+                <div class="box-header">
+                  <h4>2. Staging Area (Index)</h4>
+                  <span id="badge-staging" class="count-badge">0 arquivos</span>
                 </div>
-                <div id="sim-terminal-output" class="terminal-output">
-                  <div class="term-line info">Git Sandbox pronto. Digite ou clique nas ações acima para simular.</div>
-                  <div class="term-line success">On branch main. Working tree clean.</div>
+                <ul id="staging-files-list" class="files-list">
+                  <li class="empty-msg">Nenhum arquivo preparado</li>
+                </ul>
+              </div>
+
+              <div class="box-card" id="box-repo">
+                <div class="box-header">
+                  <h4>3. Repositório (HEAD)</h4>
+                  <span id="badge-repo" class="count-badge">1 commit</span>
                 </div>
-                <div class="terminal-input-row">
-                  <span class="prompt">$</span>
-                  <input type="text" id="sim-cmd-input"
-                    placeholder="Digite um comando (ex: git status, git add ., git commit -m '...') e aperte Enter" />
+                <div id="head-indicator" class="head-info">
+                  HEAD aponta para: <strong id="head-branch-name">main</strong> (commit <span
+                    id="head-hash">c15d5ab</span>)
                 </div>
               </div>
             </div>
 
-            <!-- Coluna Direita: As 3 Caixas e a Árvore de Branches -->
-            <div class="sim-visual-panel">
-
-              <!-- As 3 Caixas -->
-              <h3>As 3 Caixas em Tempo Real</h3>
-              <div class="three-boxes-grid">
-                <div class="box-card" id="box-working">
-                  <div class="box-header">
-                    <h4>1. Working Directory</h4>
-                    <span id="badge-working" class="count-badge">0 arquivos</span>
-                  </div>
-                  <ul id="working-files-list" class="files-list">
-                    <li class="empty-msg">Nenhum arquivo modificado</li>
-                  </ul>
-                </div>
-
-                <div class="box-card" id="box-staging">
-                  <div class="box-header">
-                    <h4>2. Staging Area (Index)</h4>
-                    <span id="badge-staging" class="count-badge">0 arquivos</span>
-                  </div>
-                  <ul id="staging-files-list" class="files-list">
-                    <li class="empty-msg">Nenhum arquivo preparado</li>
-                  </ul>
-                </div>
-
-                <div class="box-card" id="box-repo">
-                  <div class="box-header">
-                    <h4>3. Repositório (HEAD)</h4>
-                    <span id="badge-repo" class="count-badge">1 commit</span>
-                  </div>
-                  <div id="head-indicator" class="head-info">
-                    HEAD aponta para: <strong id="head-branch-name">main</strong> (commit <span
-                      id="head-hash">c15d5ab</span>)
-                  </div>
-                </div>
-              </div>
-
-              <!-- Árvore de Histórico de Commits -->
-              <h3 style="margin-top: 24px;">Árvore Gráfica de Commits</h3>
-              <div id="commit-tree" class="commit-tree-view">
-                <!-- Nós de commits gerados via JS -->
-              </div>
+            <!-- Árvore de Histórico de Commits -->
+            <h3 style="margin-top: 24px;">Árvore Gráfica de Commits</h3>
+            <div id="commit-tree" class="commit-tree-view">
+              <!-- Nós de commits gerados via JS -->
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ======================================================================
+    <!-- ======================================================================
            ABA: LABORATÓRIO DE MERGE E RESOLUÇÃO DE CONFLITOS INTERATIVO
            ====================================================================== -->
-      <section id="tab-merge-lab" class="tab-pane">
-        <div class="simulator-container">
-          <div class="simulator-header">
-            <div>
-              <h2>Laboratório Prático: Como Fazer Merge & Resolver Conflitos</h2>
-              <p>Simule um conflito de merge real, aprenda a anatomia dos marcadores e pratique as decisões de resolução
-                ao vivo!</p>
-            </div>
-            <button id="mlab-reset-btn" class="btn-outline">↺ Reiniciar Conflito de Teste</button>
+    <section id="tab-merge-lab" class="tab-pane">
+      <div class="simulator-container">
+        <div class="simulator-header">
+          <div>
+            <h2>Laboratório Prático: Como Fazer Merge & Resolver Conflitos</h2>
+            <p>Simule um conflito de merge real, aprenda a anatomia dos marcadores e pratique as decisões de resolução
+              ao vivo!</p>
           </div>
+          <button id="mlab-reset-btn" class="btn-outline">↺ Reiniciar Conflito de Teste</button>
+        </div>
 
-          <!-- Grid Superior do Lab: Editor Interativo de Conflitos -->
-          <div class="sim-grid">
-            <!-- Painel Esquerdo: O Editor de Conflito com Botões de Ação do VS Code -->
-            <div class="sim-controls-panel">
-              <div class="lab-title-row">
-                <h3>Editor de Conflito em Tempo Real</h3>
-                <span id="mlab-status-badge" class="badge-tag in-conflict">Estado: Em Conflito (MERGING)</span>
+        <!-- Grid Superior do Lab: Editor Interativo de Conflitos -->
+        <div class="sim-grid">
+          <!-- Painel Esquerdo: O Editor de Conflito com Botões de Ação do VS Code -->
+          <div class="sim-controls-panel">
+            <div class="lab-title-row">
+              <h3>Editor de Conflito em Tempo Real</h3>
+              <span id="mlab-status-badge" class="badge-tag in-conflict">Estado: Em Conflito (MERGING)</span>
+            </div>
+            <p class="panel-sub">Clique nos botões abaixo exatamente como faria no VS Code para resolver o conflito:
+            </p>
+
+            <!-- Barra de Ferramentas de Decisão (Igual ao VS Code) -->
+            <div class="conflict-actions-bar">
+              <button class="conflict-btn" id="mlab-accept-current">Accept Current Change (HEAD / Meu Código)</button>
+              <button class="conflict-btn" id="mlab-accept-incoming">Accept Incoming Change (Collab / Código que
+                Entra)</button>
+              <button class="conflict-btn" id="mlab-accept-both">Accept Both Changes (Combinar Ambos)</button>
+            </div>
+
+            <!-- Caixa de Código do Conflito -->
+            <div class="code-box conflict-editor-box">
+              <div class="code-header">
+                <span>📄 index.html - Marcadores Ativos</span>
+                <small id="mlab-file-status">Arquivo aguardando sua resolução</small>
               </div>
-              <p class="panel-sub">Clique nos botões abaixo exatamente como faria no VS Code para resolver o conflito:
-              </p>
-
-              <!-- Barra de Ferramentas de Decisão (Igual ao VS Code) -->
-              <div class="conflict-actions-bar">
-                <button class="conflict-btn" id="mlab-accept-current">Accept Current Change (HEAD / Meu Código)</button>
-                <button class="conflict-btn" id="mlab-accept-incoming">Accept Incoming Change (Collab / Código que
-                  Entra)</button>
-                <button class="conflict-btn" id="mlab-accept-both">Accept Both Changes (Combinar Ambos)</button>
-              </div>
-
-              <!-- Caixa de Código do Conflito -->
-              <div class="code-box conflict-editor-box">
-                <div class="code-header">
-                  <span>📄 index.html - Marcadores Ativos</span>
-                  <small id="mlab-file-status">Arquivo aguardando sua resolução</small>
-                </div>
-                <pre><code id="mlab-code-view">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Current Change: Sua branch local)
+              <pre><code id="mlab-code-view">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Current Change: Sua branch local)
 <span class="conflict-line-head">&lt;header class="main-header"&gt;
   &lt;h1&gt;Git Masterclass - Versão Local (HEAD)&lt;/h1&gt;
   &lt;p&gt;Versão estável da equipe em produção&lt;/p&gt;
@@ -769,119 +913,119 @@ git pull</code></pre>
   &lt;p&gt;Novos recursos criados pelo colaborador no Pull Request&lt;/p&gt;
 &lt;/header&gt;</span>
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/minha-feature (Incoming Change: Branch do Colaborador)</code></pre>
-              </div>
-
-              <!-- Passos de Finalização do Merge -->
-              <div class="merge-finish-panel">
-                <h4>Ciclo de Finalização no Terminal:</h4>
-                <div class="steps-flow">
-                  <div class="git-step" id="step-resolve">
-                    <span class="step-indicator">1</span>
-                    <span>Escolha a resolução no arquivo acima</span>
-                  </div>
-                  <div class="git-step" id="step-stage">
-                    <span class="step-indicator">2</span>
-                    <button id="mlab-git-add-btn" class="btn-step" disabled>git add index.html</button>
-                    <small>(Avisa o Git que o conflito foi resolvido)</small>
-                  </div>
-                  <div class="git-step" id="step-commit">
-                    <span class="step-indicator">3</span>
-                    <button id="mlab-git-commit-btn" class="btn-step" disabled>git commit -m "merge: resolve
-                      conflito"</button>
-                    <small>(Conclui a união das branches)</small>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            <!-- Painel Direito: O Modelo Mental e Guia de Sobrevivência -->
-            <div class="sim-visual-panel">
-              <h3>Anatomia do Conflito: O que cada linha significa?</h3>
-
-              <div class="conflict-anatomy-card">
-                <div class="anatomy-block head-block">
-                  <strong>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Current Change)</strong>
-                  <p>O código da branch onde você está no momento (geralmente a sua <code>main</code> ou
-                    <code>test</code>).
-                  </p>
+            <!-- Passos de Finalização do Merge -->
+            <div class="merge-finish-panel">
+              <h4>Ciclo de Finalização no Terminal:</h4>
+              <div class="steps-flow">
+                <div class="git-step" id="step-resolve">
+                  <span class="step-indicator">1</span>
+                  <span>Escolha a resolução no arquivo acima</span>
                 </div>
-                <div class="anatomy-block divider-block">
-                  <strong>======= (Divisor)</strong>
-                  <p>A linha divisória exata que o Git coloca para separar as duas versões divergentes.</p>
+                <div class="git-step" id="step-stage">
+                  <span class="step-indicator">2</span>
+                  <button id="mlab-git-add-btn" class="btn-step" disabled>git add index.html</button>
+                  <small>(Avisa o Git que o conflito foi resolvido)</small>
                 </div>
-                <div class="anatomy-block incoming-block">
-                  <strong>&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/collab (Incoming Change)</strong>
-                  <p>O código novo que está tentando entrar através do Pull Request ou comando merge.</p>
+                <div class="git-step" id="step-commit">
+                  <span class="step-indicator">3</span>
+                  <button id="mlab-git-commit-btn" class="btn-step" disabled>git commit -m "merge: resolve
+                    conflito"</button>
+                  <small>(Conclui a união das branches)</small>
                 </div>
-              </div>
-
-              <div class="callout callout-warning" style="margin-top: 16px;">
-                🚨 <strong>O Botão de Pânico (Cancelar tudo):</strong><br>
-                Se você encontrar dezenas de conflitos e quiser cancelar imediatamente sem quebrar nada:
-                <code style="display:block; margin-top:4px; font-weight:bold;">git merge --abort</code>
-                Ele restaura todos os seus arquivos exatamente ao estado antes de você tentar o merge!
-              </div>
-
-              <div class="callout callout-success" style="margin-top: 14px;">
-                💡 <strong>Dica Ninja de Equipe:</strong><br>
-                Para aceitar a versão de fora em todos os arquivos de uma vez sem abrir um por um:<br>
-                <code>git checkout --theirs . && git add . && git commit -m "merge: aceita versao do collab"</code>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- ======================================================================
+          <!-- Painel Direito: O Modelo Mental e Guia de Sobrevivência -->
+          <div class="sim-visual-panel">
+            <h3>Anatomia do Conflito: O que cada linha significa?</h3>
+
+            <div class="conflict-anatomy-card">
+              <div class="anatomy-block head-block">
+                <strong>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Current Change)</strong>
+                <p>O código da branch onde você está no momento (geralmente a sua <code>main</code> ou
+                  <code>test</code>).
+                </p>
+              </div>
+              <div class="anatomy-block divider-block">
+                <strong>======= (Divisor)</strong>
+                <p>A linha divisória exata que o Git coloca para separar as duas versões divergentes.</p>
+              </div>
+              <div class="anatomy-block incoming-block">
+                <strong>&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/collab (Incoming Change)</strong>
+                <p>O código novo que está tentando entrar através do Pull Request ou comando merge.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-warning" style="margin-top: 16px;">
+              🚨 <strong>O Botão de Pânico (Cancelar tudo):</strong><br>
+              Se você encontrar dezenas de conflitos e quiser cancelar imediatamente sem quebrar nada:
+              <code style="display:block; margin-top:4px; font-weight:bold;">git merge --abort</code>
+              Ele restaura todos os seus arquivos exatamente ao estado antes de você tentar o merge!
+            </div>
+
+            <div class="callout callout-success" style="margin-top: 14px;">
+              💡 <strong>Dica Ninja de Equipe:</strong><br>
+              Para aceitar a versão de fora em todos os arquivos de uma vez sem abrir um por um:<br>
+              <code>git checkout --theirs . && git add . && git commit -m "merge: aceita versao do collab"</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
            ABA 3: APP DE TESTE (TASK MASTER) - Para treinar modificações reais
            ====================================================================== -->
-      <section id="tab-sandbox" class="tab-pane">
-        <div class="sandbox-instructions">
-          <h3>🧪 Sandbox de Código para Treino Real</h3>
-          <p>Esta é a aplicação Task Master integrada! Você pode abrir e editar os arquivos <a
-              href="file:///c:/Users/Kevin/Documents/PROJECTS/GitSample/index.html">index.html</a>, <a
-              href="file:///c:/Users/Kevin/Documents/PROJECTS/GitSample/style.css">style.css</a> e <a
-              href="file:///c:/Users/Kevin/Documents/PROJECTS/GitSample/app.js">app.js</a> no seu editor, criar novas
-            branches, testar commits atômicos e fazer push para o seu GitHub.</p>
+    <section id="tab-sandbox" class="tab-pane">
+      <div class="sandbox-instructions">
+        <h3>🧪 Sandbox de Código para Treino Real</h3>
+        <p>Esta é a aplicação Task Master integrada! Você pode abrir e editar os arquivos <a
+            href="file:///c:/Users/Kevin/Documents/PROJECTS/GitSample/index.html">index.html</a>, <a
+            href="file:///c:/Users/Kevin/Documents/PROJECTS/GitSample/style.css">style.css</a> e <a
+            href="file:///c:/Users/Kevin/Documents/PROJECTS/GitSample/app.js">app.js</a> no seu editor, criar novas
+          branches, testar commits atômicos e fazer push para o seu GitHub.</p>
+      </div>
+
+      <div class="task-app-wrapper">
+        <div class="task-app-container">
+          <header class="task-header">
+            <h2>🚀 Task Master</h2>
+            <p class="subtitle">Aplicação para Prática de Fluxos de Trabalho Git</p>
+          </header>
+
+          <section class="task-form-section">
+            <form id="task-form">
+              <input type="text" id="task-input" placeholder="Digite uma nova tarefa para treinar Git..."
+                autocomplete="off" required />
+              <button type="submit" id="add-btn">Adicionar</button>
+            </form>
+          </section>
+
+          <section class="filter-section">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="pending">Pendentes</button>
+            <button class="filter-btn" data-filter="completed">Concluídas</button>
+          </section>
+
+          <section class="task-list-section">
+            <ul id="task-list"></ul>
+          </section>
+
+          <footer class="app-footer">
+            <span id="task-counter">0 tarefas pendentes</span>
+            <button id="clear-completed-btn" class="text-btn">Limpar concluídas</button>
+          </footer>
         </div>
-
-        <div class="task-app-wrapper">
-          <div class="task-app-container">
-            <header class="task-header">
-              <h2>🚀 Task Master</h2>
-              <p class="subtitle">Aplicação para Prática de Fluxos de Trabalho Git</p>
-            </header>
-
-            <section class="task-form-section">
-              <form id="task-form">
-                <input type="text" id="task-input" placeholder="Digite uma nova tarefa para treinar Git..."
-                  autocomplete="off" required />
-                <button type="submit" id="add-btn">Adicionar</button>
-              </form>
-            </section>
-
-            <section class="filter-section">
-              <button class="filter-btn active" data-filter="all">Todas</button>
-              <button class="filter-btn" data-filter="pending">Pendentes</button>
-              <button class="filter-btn" data-filter="completed">Concluídas</button>
-            </section>
-
-            <section class="task-list-section">
-              <ul id="task-list"></ul>
-            </section>
-
-            <footer class="app-footer">
-              <span id="task-counter">0 tarefas pendentes</span>
-              <button id="clear-completed-btn" class="text-btn">Limpar concluídas</button>
-            </footer>
-          </div>
-        </div>
-      </section>
+      </div>
+    </section>
 
     </main>
-  </div>
+    </div>
 
-  <script src="app.js?v=2"></script>
+    <script src="app.js?v=2"></script>
 </body>
 
 </html>
