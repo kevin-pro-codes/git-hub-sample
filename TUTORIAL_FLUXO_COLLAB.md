@@ -156,3 +156,51 @@ git branch -d feat/nova-funcionalidade
 | **Deletar branch local** | `git branch -d nome-da-branch` (ou `-D` para forçar) |
 | **Deletar branch no GitHub** | `git push origin --delete nome-da-branch` |
 
+
+---
+
+## ⚡ Cola Rápida: Fluxo Completo (PR + Conflito + Merge) em 4 Passos
+
+### 1. Criar e enviar o Pull Request (`GitCollab`)
+```cmd
+git switch main
+git pull origin main
+git switch -c feat/teste-pr
+REM Edite algum arquivo (ex: x.txt)
+git add .
+git commit -m "feat: alteracao para PR"
+git push -u origin feat/teste-pr
+"C:\Program Files\GitHub CLI\gh.exe" pr create --title "feat: Teste PR" --body "Testando fluxo"
+```
+
+### 2. Provocar um conflito (`GitSample`)
+Na outra pasta, altere a **mesma linha** do mesmo arquivo na `main` e envie:
+```cmd
+git switch main
+git pull origin main
+REM Edite a mesma linha do x.txt com outro texto
+git add .
+git commit -m "feat: alteracao conflitante na main"
+git push origin main
+```
+
+### 3. Resolver o conflito na branch do PR (`GitCollab`)
+```cmd
+git fetch origin
+git merge origin/main
+REM O Git vai avisar CONFLICT in x.txt.
+REM Abra o x.txt, escolha a versão, apague <<< === >>> e salve.
+git add .
+git commit -m "merge: resolve conflito com origin/main"
+git push origin feat/teste-pr
+```
+
+### 4. Testar e fazer o Merge final (`GitSample` ou GitHub)
+```cmd
+REM No GitSample, baixe e teste a branch do PR:
+git fetch origin
+git switch feat/teste-pr
+
+REM Depois de testar, faça o merge (no GitHub ou pelo CLI):
+"C:\Program Files\GitHub CLI\gh.exe" pr merge --squash --delete-branch
+```
