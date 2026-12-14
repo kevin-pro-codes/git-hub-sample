@@ -204,3 +204,28 @@ git switch feat/teste-pr
 REM Depois de testar, faça o merge (no GitHub ou pelo CLI):
 "C:\Program Files\GitHub CLI\gh.exe" pr merge --squash --delete-branch
 ```
+
+---
+
+## 📚 Teoria e Conceitos por Trás dos 4 Passos
+
+### 1. Isolamento de Trabalho & Pull Request (`feat/teste-pr` -> `main`)
+* **Por que sair da `main`?** A `main` representa o código estável (produção). Criar uma branch (`git switch -c feat/teste-pr`) cria uma linha do tempo paralela e segura.
+* **`git push -u origin feat/teste-pr`:** O `-u` (*upstream*) cria um vínculo permanente entre a branch local e a remota, permitindo usar `git push` e `git pull` sem precisar repetir o nome da branch.
+* **O que é o Pull Request (`gh pr create`)?** Não é um comando do Git, mas uma ferramenta do **GitHub**. É um pedido formal: *"Quero integrar os commits da minha branch na `main`"*, abrindo espaço para revisão de código (*Code Review*) e testes antes do merge.
+
+### 2. Divergência de Histórico & Conflito (`GitSample` na `main`)
+* **Por que o conflito acontece?** O Git consegue unir alterações automaticamente quando duas pessoas mexem em arquivos diferentes ou em linhas distantes do mesmo arquivo.
+* **Quando ele trava?** Quando dois históricos **divergem** (seguem caminhos diferentes a partir de um mesmo ponto) e ambos modificam **a mesma linha do mesmo arquivo** (`x.txt`). Como o Git não sabe qual versão é a certa, ele para e pede decisão humana.
+
+### 3. `fetch` + `merge` + Resolução de Conflito (`GitCollab`)
+* **`git fetch origin` vs `git pull`:** O `fetch` apenas baixa os metadados e commits novos do servidor para o ponteiro `origin/main`, **sem tocar nos seus arquivos**. Isso permite observar antes de juntar.
+* **`git merge origin/main`:** Tenta unir a `main` atualizada do servidor dentro da sua branch `feat/teste-pr`. Como houve colisão na mesma linha, o Git entra em estado de *merging* e escreve os marcadores `<<<<<<<`, `=======` e `>>>>>>>` no arquivo.
+* **Resolução:** Ao apagar os marcadores, salvar, rodar `git add .` e `git commit`, você cria um **Merge Commit** (um commit com dois pais) que sela a união das duas linhas do tempo.
+* **Atualização automática do PR:** Ao dar `git push origin feat/teste-pr`, o PR aberto no GitHub detecta o novo commit, remove o aviso de conflito e fica pronto para merge.
+
+### 4. Revisão Local & Merge Final (`GitSample`)
+* **`git fetch origin` + `git switch feat/teste-pr`:** Permite que o revisor baixe a branch exata do PR para o computador dele e execute/teste a aplicação localmente antes de aprovar.
+* **`gh pr merge --squash --delete-branch`:**
+  * **`--squash`:** Compacta todos os commits da branch do PR (incluindo correções e merges intermediários) em **1 único commit limpo** na `main`.
+  * **`--delete-branch`:** Apaga a branch temporária `feat/teste-pr` após o merge, mantendo o repositório organizado.
